@@ -1,0 +1,53 @@
+# Local environment and credentials
+/.env
+/.env.*
+!/.env.example
+*.sw?
+*.un~
+
+# Dependencies and generated assets
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/composer.phar
+
+# Local caches, logs, sessions, and test output
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/storage/*
+!/storage/app/
+!/storage/framework/
+!/storage/logs/
+/storage/app/*
+!/storage/app/.gitignore
+/storage/framework/*
+!/storage/framework/cache/
+!/storage/framework/sessions/
+!/storage/framework/views/
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+/.phpunit.cache/
+/.phpunit.result.cache
+*.log
+error_log
+
+# Local backups and deployment archives
+/release/
+*.sql
+*.sql.*
+*.sqlite*
+*.db
+*.dump
+*.zip
+
+# Temporary PHP diagnostics
+/public/probe.php
+/public/probe.txt

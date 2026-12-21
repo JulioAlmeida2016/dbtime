@@ -1,0 +1,11 @@
+@extends('layout')
+@section('title', 'Painel — Banco de Horas')
+@section('content')
+<div class="page-heading"><div><h1 class="h3">Painel gerencial</h1><p>Acompanhe o saldo e a movimentação do banco de horas.</p></div><a href="{{ route('reports.index') }}" class="btn btn-outline-primary">Ver relatórios</a></div>
+<div class="row g-3 mb-4">
+@foreach([['Colaboradores ativos',$activeEmployees],['Crédito acumulado',intdiv($credits,60).'h '.($credits%60).'min'],['Débito acumulado',intdiv($debits,60).'h '.($debits%60).'min'],['Créditos no mês',intdiv($monthlyCredits,60).'h '.($monthlyCredits%60).'min'],['Solicitações pendentes',$pendingRequests]] as [$label,$value])<div class="col-sm-6 col-xl"><div class="card metric-card"><div class="metric-label">{{ $label }}</div><div class="metric-value">{{ $value }}</div></div></div>@endforeach
+</div>
+<div class="row g-4"><div class="col-lg-6"><section class="card p-4 h-100"><h2 class="h5">Maiores saldos positivos</h2><ul class="list-group list-group-flush">@forelse($positive as $item)<li class="list-group-item px-0 d-flex justify-content-between"><span>{{ $item->name }}</span><strong>{{ intdiv($item->balance,60) }}h {{ $item->balance%60 }}min</strong></li>@empty<li class="list-group-item px-0 text-secondary">Sem saldo positivo.</li>@endforelse</ul></section></div>
+<div class="col-lg-6"><section class="card p-4 h-100"><h2 class="h5">Maiores saldos negativos</h2><ul class="list-group list-group-flush">@forelse($negative as $item)<li class="list-group-item px-0 d-flex justify-content-between"><span>{{ $item->name }}</span><strong>{{ intdiv(abs($item->balance),60) }}h {{ abs($item->balance)%60 }}min</strong></li>@empty<li class="list-group-item px-0 text-secondary">Sem saldo negativo.</li>@endforelse</ul></section></div>
+<div class="col-12"><section class="card p-4"><h2 class="h5">Créditos por mês (últimos seis meses)</h2><div class="d-flex align-items-end gap-3" style="height:190px">@php($peak = max(1, (int)$months->max('minutes')))@foreach($months as $month)<div class="flex-fill text-center"><div class="bg-primary rounded-top mx-auto" style="height:{{ max(3, (int)($month['minutes']/$peak*145)) }}px;max-width:60px" title="{{ intdiv($month['minutes'],60) }}h"></div><small class="text-secondary">{{ $month['label'] }}</small></div>@endforeach</div></section></div></div>
+@endsection
