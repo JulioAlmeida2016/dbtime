@@ -79,6 +79,8 @@ class EmployeeReportTest extends TestCase
             ->assertOk()
             ->assertSee('Plantão de suporte')
             ->assertSee('20/01/2026')
+            ->assertSee('row g-3 align-items-end', false)
+            ->assertSee('col-12 col-lg-4', false)
             ->assertDontSee('Fora do período')
             ->assertDontSee('Registro de outra pessoa')
             ->assertDontSee('Folga de outra pessoa')

@@ -12,18 +12,20 @@
     </div>
 </div>
 
-<form method="get" action="{{ route('employee.reports.index') }}" class="card p-3 p-md-4 mb-4 row g-3 align-items-end no-print">
-    <div class="col-md-4">
-        <label class="form-label" for="report-from">Data inicial</label>
-        <input class="form-control" id="report-from" name="from" type="date" value="{{ $filters['from'] }}">
-    </div>
-    <div class="col-md-4">
-        <label class="form-label" for="report-to">Data final</label>
-        <input class="form-control" id="report-to" name="to" type="date" value="{{ $filters['to'] }}">
-    </div>
-    <div class="col-md-4 d-flex gap-2">
-        <button class="btn btn-primary flex-grow-1" type="submit">Pesquisar período</button>
-        <a class="btn btn-outline-secondary" href="{{ route('employee.reports.index') }}">Limpar</a>
+<form method="get" action="{{ route('employee.reports.index') }}" class="card p-3 p-md-4 mb-4 no-print">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-4">
+            <label class="form-label" for="report-from">Data inicial</label>
+            <input class="form-control" id="report-from" name="from" type="date" value="{{ $filters['from'] }}">
+        </div>
+        <div class="col-12 col-lg-4">
+            <label class="form-label" for="report-to">Data final</label>
+            <input class="form-control" id="report-to" name="to" type="date" value="{{ $filters['to'] }}">
+        </div>
+        <div class="col-12 col-lg-4 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1" type="submit">Pesquisar período</button>
+            <a class="btn btn-outline-secondary" href="{{ route('employee.reports.index') }}">Limpar</a>
+        </div>
     </div>
 </form>
 
